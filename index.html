@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nayab | Data Analytics Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-2: #111827;
+      --card: rgba(255,255,255,0.06);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --primary: #22c55e;
+      --primary-dark: #16a34a;
+      --border: rgba(255,255,255,0.08);
+      --shadow: 0 20px 40px rgba(0,0,0,0.35);
+      --radius: 20px;
+      --max-width: 1200px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(34,197,94,0.12), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(59,130,246,0.12), transparent 35%),
+        linear-gradient(135deg, var(--bg), var(--bg-2));
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 2rem));
+      margin: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: rgba(11,17,32,0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span { color: var(--primary); }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4ade80);
+      color: #052e16;
+      box-shadow: 0 12px 30px rgba(34,197,94,0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn-outline {
+      border-color: var(--border);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: calc(100vh - 80px);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 4rem 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.1);
+      color: #86efac;
+      border: 1px solid rgba(34,197,94,0.2);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span { color: var(--primary); }
+
+    .hero .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .stat h3 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-card img {
+      width: 100%; height: 480px;
+      object-fit: cover;
+      border-radius: 22px;
+      display: block;
+    }
+
+    /* Sections */
+    section { padding: 5rem 0; }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 700px;
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(34,197,94,0.25);
+    }
+
+    .card h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Skills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .skill {
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .timeline-item {
+      padding: 1.25rem;
+      border-left: 3px solid var(--primary);
+      background: rgba(255,255,255,0.03);
+      border-radius: 0 16px 16px 0;
+    }
+
+    .timeline-item small {
+      color: #86efac;
+      font-weight: 600;
+    }
+
+    /* Contact */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        gap: 2rem;
+      }
+
+      .profile-card img {
+        height: 380px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        gap: 0.8rem;
+        justify-content: flex-end;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .hero-actions,
+      .contact-links {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <a href="#home" class="logo">Abdul Salam Nayab</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home">
+      <div class="container hero">
+        <div>
+          <div class="badge">Open to Data Analyst Internships</div>
+          <h1>Hi, I'm Nayab <span></span></h1>
+          <p class="subtitle">
+            B.Tech student in Artificial Intelligence and Machine Learning, passionate about data analytics and transforming raw data into meaningful insights.
+          </p>
+
+          <div class="hero-actions">
+            <a href="resume.pdf" download class="btn btn-primary">Download Resume</a>
+            <a href="#projects" class="btn btn-outline">View Projects</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <h3>10+</h3>
+              <p>Certificates</p>
+            </div>
+            <div class="stat">
+              <h3>2+</h3>
+              <p>Projects</p>
+            </div>
+            <div class="stat">
+              <h3>1+</h3>
+              <p>Internships</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-subtitle">
+          I am an aspiring Data Analyst with a strong foundation in Excel, SQL, Python, and Power BI. I enjoy cleaning data, building dashboards, and uncovering insights that help solve real-world business problems.
+        </p>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Education</h3>
+            <p>
+              B.Tech in Artificial Intelligence and Machine Learning<br>
+              Undergraduate Student
+            </p>
+          </div>
+          <div class="card">
+            <h3>Career Goal</h3>
+            <p>
+              To secure a data analyst internship and grow into a skilled analyst specializing in dashboards, reporting, and business insights.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <p class="section-subtitle">Technologies and tools I use to build projects.</p>
+
+        <div class="skills">
+          <span class="skill">Excel</span>
+          <span class="skill">Advanced Excel</span>
+          <span class="skill">SQL</span>
+          <span class="skill">Python</span>
+          <span class="skill">Pandas</span>
+          <span class="skill">NumPy</span>
+          <span class="skill">Power BI</span>
+          <span class="skill">Tableau</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-subtitle">A selection of projects showcasing my skills.</p>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Professional Portfolio Website</h3>
+            <p>
+              Responsive portfolio built using HTML, CSS, and JavaScript with modern UI and smooth animations.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>E-Commerce Website</h3>
+            <p>
+              Interactive online shopping website featuring product listings, cart functionality, and responsive design.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <p class="section-subtitle">Internships and hands-on learning.</p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <small>ShadowFox Internship</small>
+            <h3>Web Development Intern</h3>
+            <p>
+             Developed responsive web applications and improved practical frontend development skills.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <small>Thiranex</small>
+            <h3>Full Stack Development Intern</h3>
+            <p>
+              Worked on web development concepts and gained experience in full-stack application development.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+      <div class="container">
+        <h2 class="section-title">Certifications</h2>
+        <p class="section-subtitle">Courses and certifications that strengthened my technical foundation.</p>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Machine Learning primer</h3>
+            <p>Infosys Springboard</p>
+          </div>
+
+          <div class="card">
+            <h3>Python 3.4.3</h3>
+            <p>EduPyramids</p>
+          </div>
+
+          <div class="card">
+            <h3>Power BI</h3>
+            <p>Skill Course</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-subtitle">
+          Feel free to reach out for data analyst internships, dashboard projects, or analytics collaborations.
+        </p>
+
+        <div class="contact-links">
+          <a href="mailto:azeeznayab140926@gmail.com" class="btn btn-outline">Email Me</a>
+          <a href="https://www.linkedin.com/in/abdul-salam-nayab-syed-04bb023ba" target="_blank" class="btn btn-outline">LinkedIn</a>
+          <a href="https://github.com/NayabSyed09" target="_blank" class="btn btn-outline">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Nayab Syed| Portfolio. </p>
+    </div>
+  </footer>
+
+</body>
+</html>
